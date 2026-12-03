@@ -1,0 +1,17 @@
+{
+  "name": "MediSense AI",
+  "short_name": "MediSense",
+  "description": "Connected healthcare platform with Geeni AI, smart triage, report OCR, and care discovery.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F8FAFC",
+  "theme_color": "#0D213D",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
