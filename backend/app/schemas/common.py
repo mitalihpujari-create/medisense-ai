@@ -1,20 +1,14 @@
-"""Shared Pydantic v2 base schemas and common mixins."""
-
-from datetime import datetime
-import uuid
+"""Shared Pydantic base classes and common response models."""
 
 from pydantic import BaseModel, ConfigDict
 
 
-class ORMBaseSchema(BaseModel):
-    """Base schema configured for SQLAlchemy ORM attribute loading."""
+class BaseSchema(BaseModel):
+    model_config = ConfigDict(
+        from_attributes=True,
+        str_strip_whitespace=True,
+    )
 
-    model_config = ConfigDict(from_attributes=True)
 
-
-class TimestampedSchema(ORMBaseSchema):
-    """Read schema mixin with UUID id and audit timestamps."""
-
-    id: uuid.UUID
-    created_at: datetime
-    updated_at: datetime
+class MessageResponse(BaseSchema):
+    message: str

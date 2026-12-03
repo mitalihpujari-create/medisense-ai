@@ -1,1 +1,1 @@
-"""Core configuration and security utilities."""
+"""Core configuration, security, exceptions, and RBAC dependencies."""

@@ -1,123 +1,85 @@
-"""Central export of all MediSense AI SQLAlchemy ORM models.
+```python
+"""ORM model exports for Alembic metadata discovery."""
 
-Import this package (or `app.models`) before running `Base.metadata` operations
-or Alembic autogenerate so all tables are registered on `Base.metadata`.
-"""
-
-from app.models.appointments import (
+from app.models.appointment import (
     Appointment,
-    AppointmentSlot,
-    AppointmentStatusHistory,
-    CheckInRecord,
-    QueueEntry,
+    ConsultationRecord,
+    DoctorNote,
+    FollowUp,
+    QRReference,
 )
-from app.models.assistant import (
-    AssistantActionLog,
-    ChatMessage,
-    ChatSession,
-    ReceptionistCall,
-    ReceptionistEnquiry,
-    ReceptionistHandoff,
-)
-from app.models.auth import (
+from app.models.hospital import (
+    Department,
+    DoctorAvailabilitySlot,
     DoctorProfile,
-    HospitalStaffProfile,
-    PatientProfile,
-    PharmacyStaffProfile,
-    Role,
-    User,
-    UserRole,
-)
-from app.models.facilities import (
-    DoctorAvailability,
     Hospital,
-    HospitalDepartment,
-    HospitalDoctor,
-    Pharmacy,
-    PharmacyServiceArea,
+    HospitalStaff,
 )
-from app.models.medical import (
-    ClinicalNote,
-    Consultation,
-    EmergencyHealthCard,
-    ExtractedReportData,
-    HealthTimeline,
+from app.models.hospital_connect import (
+    Enquiry,
+    QueueTicket,
+    StaffHandoff,
+)
+from app.models.patient import (
+    ConsentGrant,
+    EmergencyCard,
+    MedicalHistory,
     MedicalReport,
-    Prescription,
-    PrescriptionItem,
+    PatientProfile,
     SymptomAssessment,
-    TriageResult,
 )
-from app.models.notifications import (
-    Feedback,
-    Notification,
-    NotificationPreference,
-    Reminder,
-)
-from app.models.payments import (
-    PaymentMethod,
+from app.models.payment import (
     PaymentTransaction,
-    PaymentWebhook,
+    PaymentWebhookEvent,
 )
 from app.models.pharmacy import (
-    OrderStatusHistory,
+    Pharmacy,
     PharmacyOrder,
     PharmacyOrderItem,
-    PrescriptionReviewRecord,
+    PharmacyStaff,
 )
-from app.models.privacy import (
-    AccessAuditLog,
-    ConsentGrant,
-    ConsentHistory,
+from app.models.system import (
+    AuditLog,
+    Feedback,
+    Notification,
+    SystemConfig,
+)
+from app.models.user import (
+    RevokedToken,
+    User,
 )
 
 __all__ = [
-    "AccessAuditLog",
     "Appointment",
-    "AppointmentSlot",
-    "AppointmentStatusHistory",
-    "AssistantActionLog",
-    "ChatMessage",
-    "ChatSession",
-    "CheckInRecord",
-    "ClinicalNote",
+    "AuditLog",
     "ConsentGrant",
-    "ConsentHistory",
-    "Consultation",
-    "DoctorAvailability",
+    "ConsultationRecord",
+    "Department",
+    "DoctorAvailabilitySlot",
+    "DoctorNote",
     "DoctorProfile",
-    "EmergencyHealthCard",
-    "ExtractedReportData",
+    "EmergencyCard",
+    "Enquiry",
     "Feedback",
-    "HealthTimeline",
+    "FollowUp",
     "Hospital",
-    "HospitalDepartment",
-    "HospitalDoctor",
-    "HospitalStaffProfile",
+    "HospitalStaff",
+    "MedicalHistory",
     "MedicalReport",
     "Notification",
-    "NotificationPreference",
-    "OrderStatusHistory",
     "PatientProfile",
-    "PaymentMethod",
     "PaymentTransaction",
-    "PaymentWebhook",
+    "PaymentWebhookEvent",
     "Pharmacy",
     "PharmacyOrder",
     "PharmacyOrderItem",
-    "PharmacyServiceArea",
-    "PharmacyStaffProfile",
-    "Prescription",
-    "PrescriptionItem",
-    "PrescriptionReviewRecord",
-    "QueueEntry",
-    "ReceptionistCall",
-    "ReceptionistEnquiry",
-    "ReceptionistHandoff",
-    "Reminder",
-    "Role",
+    "PharmacyStaff",
+    "QRReference",
+    "QueueTicket",
+    "RevokedToken",
+    "StaffHandoff",
     "SymptomAssessment",
-    "TriageResult",
+    "SystemConfig",
     "User",
-    "UserRole",
 ]
+```

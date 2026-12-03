@@ -4,7 +4,8 @@ from datetime import datetime, timezone
 from enum import Enum as PyEnum
 import uuid
 
-from sqlalchemy import DateTime, Enum, MetaData, func
+from sqlalchemy import DateTime, MetaData, func
+from sqlalchemy.dialects.postgresql import ENUM as PGEnum
 from sqlalchemy.dialects.postgresql import UUID
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
@@ -14,15 +15,16 @@ def pg_enum(
     name: str,
     *,
     create_type: bool = True,
-) -> Enum:
-    """Create a PostgreSQL Enum bound to Python Enum `.value` strings."""
-    return Enum(
+) -> PGEnum:
+    """Create a PostgreSQL Enum bound to Python Enum value strings."""
+    return PGEnum(
         enum_cls,
         name=name,
         values_callable=lambda cls: [member.value for member in cls],
         create_type=create_type,
         validate_strings=True,
     )
+
 
 POSTGRES_NAMING_CONVENTION = {
     "ix": "ix_%(column_0_label)s",
@@ -31,6 +33,9 @@ POSTGRES_NAMING_CONVENTION = {
     "fk": "fk_%(table_name)s_%(column_0_name)s_%(referred_table_name)s",
     "pk": "pk_%(table_name)s",
 }
+
+# Compatibility alias for existing backend code.
+NAMING_CONVENTION = POSTGRES_NAMING_CONVENTION
 
 
 class Base(DeclarativeBase):
