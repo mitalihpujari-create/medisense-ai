@@ -28,7 +28,6 @@ class Settings(BaseSettings):
     API_V1_PREFIX: str = "/api/v1"
 
     DATABASE_URL: str = "postgresql+psycopg://postgres:postgres@localhost:5432/medisense_ai"
-
     JWT_SECRET_KEY: str = Field(default="")
     JWT_ALGORITHM: str = "HS256"
     ACCESS_TOKEN_EXPIRE_MINUTES: int = Field(default=60, ge=5, le=1440)
@@ -63,19 +62,30 @@ class Settings(BaseSettings):
 
     @model_validator(mode="after")
     def _validate_secrets(self) -> "Settings":
-        jwt_invalid = not self.JWT_SECRET_KEY or self.JWT_SECRET_KEY.startswith(_PLACEHOLDER_PREFIXES)
-        qr_invalid = not self.QR_SIGNING_SECRET or self.QR_SIGNING_SECRET.startswith(_PLACEHOLDER_PREFIXES)
+        jwt_invalid = (
+            not self.JWT_SECRET_KEY
+            or self.JWT_SECRET_KEY.startswith(_PLACEHOLDER_PREFIXES)
+        )
+        qr_invalid = (
+            not self.QR_SIGNING_SECRET
+            or self.QR_SIGNING_SECRET.startswith(_PLACEHOLDER_PREFIXES)
+        )
 
         if self.APP_ENV in {"staging", "production"}:
             if jwt_invalid:
-                raise ValueError("JWT_SECRET_KEY must be set to a strong secret in staging/production.")
+                raise ValueError(
+                    "JWT_SECRET_KEY must be set to a strong secret in staging/production."
+                )
             if qr_invalid:
-                raise ValueError("QR_SIGNING_SECRET must be set to a strong secret in staging/production.")
+                raise ValueError(
+                    "QR_SIGNING_SECRET must be set to a strong secret in staging/production."
+                )
         else:
             if jwt_invalid:
                 self.JWT_SECRET_KEY = _EPHEMERAL_JWT_SECRET
             if qr_invalid:
                 self.QR_SIGNING_SECRET = _EPHEMERAL_QR_SECRET
+
         return self
 
     @property

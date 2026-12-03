@@ -1,1 +1,1 @@
-"""Pydantic request and response schemas."""
+"""Pydantic request and response schemas for MediSense AI."""

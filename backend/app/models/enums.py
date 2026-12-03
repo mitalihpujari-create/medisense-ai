@@ -1,3 +1,4 @@
+```python
 """Domain enums shared across ORM models and Pydantic schemas."""
 
 from enum import StrEnum
@@ -86,3 +87,4 @@ class NotificationType(StrEnum):
     PHARMACY_ORDER_UPDATE = "pharmacy_order_update"
     FOLLOW_UP_REMINDER = "follow_up_reminder"
     ACCOUNT_NOTICE = "account_notice"
+```

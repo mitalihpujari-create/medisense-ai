@@ -1,3 +1,4 @@
+```python
 """Authentication and user account schemas."""
 
 from datetime import datetime
@@ -43,3 +44,4 @@ class TokenResponse(BaseSchema):
     token_type: str = "bearer"
     expires_at: datetime
     user: UserOut
+```
