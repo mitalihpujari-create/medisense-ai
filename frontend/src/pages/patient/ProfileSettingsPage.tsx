@@ -46,12 +46,24 @@ export function ProfileSettingsPage() {
 
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (profile.full_name.trim().length < 2) {
+      setError('Full name must be at least 2 characters.');
+      return;
+    }
+    if (
+      profile.emergency_contact_phone &&
+      !/^[+\d\s()-]{7,20}$/.test(profile.emergency_contact_phone.trim())
+    ) {
+      setError('Please enter a valid emergency contact phone number.');
+      return;
+    }
     setSaving(true);
     setError(null);
     setSavedMsg(null);
     try {
       const updated = await patientService.updateProfile({
         ...profile,
+        full_name: profile.full_name.trim(),
         allergies: allergiesText
           .split(',')
           .map((s) => s.trim())

@@ -224,3 +224,8 @@ __marimo__/
 
 *.db
 
+
+# Node.js dependencies and build output
+node_modules/
+dist/
+

@@ -20,19 +20,40 @@ export function RegisterPage() {
   const [specialization, setSpecialization] = useState('');
   const [licenseNumber, setLicenseNumber] = useState('');
   const [facilityCode, setFacilityCode] = useState('');
+  const [fieldErrors, setFieldErrors] = useState<{
+    fullName?: string;
+    email?: string;
+    phone?: string;
+    password?: string;
+    confirmPassword?: string;
+  }>({});
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!fullName.trim() || !email.trim() || password.length < 8) {
-      setError('Enter your name, valid email, and a password of at least 8 characters.');
-      return;
+    const nextErrors: typeof fieldErrors = {};
+    if (fullName.trim().length < 2) {
+      nextErrors.fullName = 'Please enter your full name (at least 2 characters).';
+    }
+    if (!email.trim() || !/^\S+@\S+\.\S+$/.test(email.trim())) {
+      nextErrors.email = 'Please enter a valid email address.';
+    }
+    if (phone.trim() && !/^[+\d\s()-]{7,20}$/.test(phone.trim())) {
+      nextErrors.phone = 'Enter a valid phone number (7–20 digits/characters).';
+    }
+    if (password.length < 8) {
+      nextErrors.password = 'Password must be at least 8 characters long.';
     }
     if (password !== confirmPassword) {
-      setError('Passwords do not match.');
+      nextErrors.confirmPassword = 'Passwords do not match.';
+    }
+    if (Object.keys(nextErrors).length > 0) {
+      setFieldErrors(nextErrors);
+      setError('Please fix the highlighted fields before creating your account.');
       return;
     }
+    setFieldErrors({});
     setLoading(true);
     setError(null);
     try {
@@ -52,7 +73,11 @@ export function RegisterPage() {
       });
       navigate(getPortalHomeForRole(user.role), { replace: true });
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Registration failed.');
+      setError(
+        err instanceof Error
+          ? err.message
+          : 'Could not create your account right now. Please try again.'
+      );
     } finally {
       setLoading(false);
     }
@@ -94,7 +119,11 @@ export function RegisterPage() {
               <Input
                 label="Full Name *"
                 value={fullName}
-                onChange={(e) => setFullName(e.target.value)}
+                error={fieldErrors.fullName}
+                onChange={(e) => {
+                  setFullName(e.target.value);
+                  if (fieldErrors.fullName) setFieldErrors((p) => ({ ...p, fullName: undefined }));
+                }}
                 placeholder="Aarav Sharma"
                 required
               />
@@ -102,7 +131,11 @@ export function RegisterPage() {
                 label="Phone Number"
                 type="tel"
                 value={phone}
-                onChange={(e) => setPhone(e.target.value)}
+                error={fieldErrors.phone}
+                onChange={(e) => {
+                  setPhone(e.target.value);
+                  if (fieldErrors.phone) setFieldErrors((p) => ({ ...p, phone: undefined }));
+                }}
                 placeholder="+91 98765 43210"
               />
             </div>
@@ -111,7 +144,11 @@ export function RegisterPage() {
               label="Email Address *"
               type="email"
               value={email}
-              onChange={(e) => setEmail(e.target.value)}
+              error={fieldErrors.email}
+              onChange={(e) => {
+                setEmail(e.target.value);
+                if (fieldErrors.email) setFieldErrors((p) => ({ ...p, email: undefined }));
+              }}
               placeholder="name@example.com"
               required
             />
@@ -157,7 +194,11 @@ export function RegisterPage() {
                 label="Password *"
                 type="password"
                 value={password}
-                onChange={(e) => setPassword(e.target.value)}
+                error={fieldErrors.password}
+                onChange={(e) => {
+                  setPassword(e.target.value);
+                  if (fieldErrors.password) setFieldErrors((p) => ({ ...p, password: undefined }));
+                }}
                 placeholder="Minimum 8 characters"
                 required
               />
@@ -165,7 +206,13 @@ export function RegisterPage() {
                 label="Confirm Password *"
                 type="password"
                 value={confirmPassword}
-                onChange={(e) => setConfirmPassword(e.target.value)}
+                error={fieldErrors.confirmPassword}
+                onChange={(e) => {
+                  setConfirmPassword(e.target.value);
+                  if (fieldErrors.confirmPassword) {
+                    setFieldErrors((p) => ({ ...p, confirmPassword: undefined }));
+                  }
+                }}
                 placeholder="Repeat password"
                 required
               />

@@ -72,7 +72,7 @@ export function PharmacyPortalPage({ filterReviewOnly = false }: { filterReviewO
         </p>
       </div>
 
-      {loading && <LoadingState />}
+      {loading && <LoadingState label="Loading pharmacy orders..." />}
       {error && <ErrorState message={error} onRetry={() => void load()} />}
 
       {!loading && !error && displayed.length === 0 && (

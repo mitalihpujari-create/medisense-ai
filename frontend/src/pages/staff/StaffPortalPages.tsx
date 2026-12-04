@@ -52,7 +52,7 @@ export function StaffDashboardPage() {
         </p>
       </div>
 
-      {loading && <LoadingState />}
+      {loading && <LoadingState label="Loading hospital operations..." />}
       {error && <ErrorState message={error} onRetry={() => void load()} />}
 
       <div className="grid gap-4 sm:grid-cols-3">
@@ -171,7 +171,7 @@ export function StaffAppointmentsQueuePage({ mode }: { mode: 'search' | 'queue' 
         </form>
       </div>
 
-      {loading && <LoadingState />}
+      {loading && <LoadingState label="Loading patient queue..." />}
       {error && <ErrorState message={error} onRetry={() => void load(search)} />}
 
       {!loading && !error && (
@@ -276,7 +276,7 @@ export function StaffAIHandoffPage() {
         </p>
       </div>
 
-      {loading && <LoadingState />}
+      {loading && <LoadingState label="Loading AI receptionist handoffs..." />}
       {error && <ErrorState message={error} onRetry={() => void load()} />}
       {!loading && !error && handoffs.length === 0 && (
         <EmptyState

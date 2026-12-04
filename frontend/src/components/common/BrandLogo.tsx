@@ -5,7 +5,7 @@ export function BrandLogo({ dark = false }: { dark?: boolean }) {
   return (
     <Link to="/" className="inline-flex items-center gap-2.5 focus:outline-none">
       <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-navy-800 text-teal-400 shadow-sm ring-1 ring-teal-500/30">
-        <Activity className="h-5 w-5" />
+        <Activity aria-hidden="true" className="h-5 w-5" />
       </span>
       <span className="flex flex-col leading-tight">
         <span

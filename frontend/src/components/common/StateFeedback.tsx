@@ -4,8 +4,15 @@ import { Button } from '@/components/ui/Button';
 
 export function LoadingState({ label = 'Loading clinical data...' }: { label?: string }) {
   return (
-    <div className="flex flex-col items-center justify-center gap-3 rounded-xl border border-slate-200 bg-white px-6 py-12 text-center">
-      <div className="h-8 w-8 animate-spin rounded-full border-2 border-teal-600 border-t-transparent" />
+    <div
+      role="status"
+      aria-live="polite"
+      className="flex flex-col items-center justify-center gap-3 rounded-xl border border-slate-200 bg-white px-6 py-12 text-center"
+    >
+      <div
+        aria-hidden="true"
+        className="h-8 w-8 animate-spin rounded-full border-2 border-teal-600 border-t-transparent"
+      />
       <p className="text-sm font-medium text-slate-600">{label}</p>
     </div>
   );

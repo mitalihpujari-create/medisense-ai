@@ -241,7 +241,7 @@ export function GeeniChatCore({
           onChange={(e) => setInput(e.target.value)}
           placeholder={`Message Geeni in ${LANGUAGE_LABELS[language]}...`}
           aria-label="Geeni message input"
-          className="h-10 flex-1 rounded-lg border border-slate-300 px-3 text-sm focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-500/20"
+          className="h-10 min-w-0 flex-1 rounded-lg border border-slate-300 px-3 text-sm focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-500/20"
         />
 
         <Button type="submit" variant="teal" size="md" isLoading={isSending} aria-label="Send message">
@@ -260,7 +260,7 @@ export function PersistentGeeniDrawer() {
   const { isOpen, setIsOpen } = useGeeni();
 
   return (
-    <div className="no-print fixed bottom-5 right-5 z-40">
+    <div className="no-print fixed bottom-4 right-4 z-40 sm:bottom-5 sm:right-5">
       {isOpen ? (
         <div className="w-[360px] max-w-[calc(100vw-2rem)]">
           <GeeniChatCore compact onClose={() => setIsOpen(false)} />

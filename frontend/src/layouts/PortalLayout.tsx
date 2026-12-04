@@ -181,7 +181,12 @@ export function PortalLayout() {
 
       {/* Mobile Sidebar Overlay */}
       {sidebarOpen && (
-        <div className="fixed inset-0 z-50 flex lg:hidden">
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Portal navigation"
+          className="fixed inset-0 z-50 flex lg:hidden"
+        >
           <div className="w-72 max-w-[85vw]">{SidebarContent}</div>
           <div
             className="flex-1 bg-navy-950/50"
@@ -202,17 +207,18 @@ export function PortalLayout() {
               onClick={() => setSidebarOpen(true)}
               className="rounded-lg p-2 text-navy-900 hover:bg-slate-100 lg:hidden"
               aria-label="Open navigation sidebar"
+              aria-expanded={sidebarOpen}
             >
-              <Menu className="h-5 w-5" />
+              <Menu aria-hidden="true" className="h-5 w-5" />
             </button>
             <div className="hidden sm:flex items-center gap-2 text-xs font-medium text-slate-600">
               {isOnline ? (
                 <span className="inline-flex items-center gap-1.5 text-emerald-700">
-                  <Wifi className="h-3.5 w-3.5" /> Connected
+                  <Wifi aria-hidden="true" className="h-3.5 w-3.5" /> Connected
                 </span>
               ) : (
                 <span className="inline-flex items-center gap-1.5 text-status-red">
-                  <WifiOff className="h-3.5 w-3.5" /> Offline Draft Mode
+                  <WifiOff aria-hidden="true" className="h-3.5 w-3.5" /> Offline Draft Mode
                 </span>
               )}
             </div>
@@ -221,7 +227,7 @@ export function PortalLayout() {
           <div className="flex items-center gap-2.5">
             {user.role === 'patient' && (
               <Button variant="teal" size="sm" onClick={() => openGeeni(true)}>
-                <Bot className="h-4 w-4" />
+                <Bot aria-hidden="true" className="h-4 w-4" />
                 Ask Geeni
               </Button>
             )}

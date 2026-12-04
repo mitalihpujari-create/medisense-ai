@@ -12,15 +12,32 @@ export function ContactPage() {
   const [subject, setSubject] = useState('');
   const [message, setMessage] = useState('');
   const [submitting, setSubmitting] = useState(false);
+  const [fieldErrors, setFieldErrors] = useState<{
+    name?: string;
+    email?: string;
+    subject?: string;
+    message?: string;
+  }>({});
   const [error, setError] = useState<string | null>(null);
   const [submittedRef, setSubmittedRef] = useState<string | null>(null);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!name.trim() || !email.trim() || !subject.trim() || !message.trim()) {
-      setError('Please complete all required fields.');
+    const nextErrors: typeof fieldErrors = {};
+    if (name.trim().length < 2) nextErrors.name = 'Please enter your full name.';
+    if (!email.trim() || !/^\S+@\S+\.\S+$/.test(email.trim())) {
+      nextErrors.email = 'Please enter a valid email address.';
+    }
+    if (subject.trim().length < 2) nextErrors.subject = 'Please enter a brief subject.';
+    if (message.trim().length < 10) {
+      nextErrors.message = 'Please provide at least 10 characters so our team can assist you.';
+    }
+    if (Object.keys(nextErrors).length > 0) {
+      setFieldErrors(nextErrors);
+      setError('Please complete all highlighted fields.');
       return;
     }
+    setFieldErrors({});
     setSubmitting(true);
     setError(null);
     try {
@@ -90,7 +107,10 @@ export function ContactPage() {
             ) : (
               <form onSubmit={(e) => void handleSubmit(e)} className="space-y-4">
                 {error && (
-                  <div className="rounded-lg border border-red-200 bg-status-redBg p-3 text-sm text-red-800">
+                  <div
+                    role="alert"
+                    className="rounded-lg border border-red-200 bg-status-redBg p-3 text-sm text-red-800"
+                  >
                     {error}
                   </div>
                 )}
@@ -98,7 +118,11 @@ export function ContactPage() {
                   <Input
                     label="Full Name *"
                     value={name}
-                    onChange={(e) => setName(e.target.value)}
+                    error={fieldErrors.name}
+                    onChange={(e) => {
+                      setName(e.target.value);
+                      if (fieldErrors.name) setFieldErrors((p) => ({ ...p, name: undefined }));
+                    }}
                     placeholder="Dr. Ananya Rao"
                     required
                   />
@@ -106,7 +130,11 @@ export function ContactPage() {
                     label="Email Address *"
                     type="email"
                     value={email}
-                    onChange={(e) => setEmail(e.target.value)}
+                    error={fieldErrors.email}
+                    onChange={(e) => {
+                      setEmail(e.target.value);
+                      if (fieldErrors.email) setFieldErrors((p) => ({ ...p, email: undefined }));
+                    }}
                     placeholder="ananya@hospital.org"
                     required
                   />
@@ -121,7 +149,11 @@ export function ContactPage() {
                   <Input
                     label="Subject *"
                     value={subject}
-                    onChange={(e) => setSubject(e.target.value)}
+                    error={fieldErrors.subject}
+                    onChange={(e) => {
+                      setSubject(e.target.value);
+                      if (fieldErrors.subject) setFieldErrors((p) => ({ ...p, subject: undefined }));
+                    }}
                     placeholder="Facility integration inquiry"
                     required
                   />
@@ -129,7 +161,11 @@ export function ContactPage() {
                 <Textarea
                   label="Message *"
                   value={message}
-                  onChange={(e) => setMessage(e.target.value)}
+                  error={fieldErrors.message}
+                  onChange={(e) => {
+                    setMessage(e.target.value);
+                    if (fieldErrors.message) setFieldErrors((p) => ({ ...p, message: undefined }));
+                  }}
                   placeholder="Tell us how we can help..."
                   required
                 />

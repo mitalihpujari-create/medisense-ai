@@ -24,22 +24,39 @@ export function LoginPage() {
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [fieldErrors, setFieldErrors] = useState<{ email?: string; password?: string }>({});
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!email.trim() || !password) {
-      setError('Email and password are required.');
+    const nextErrors: { email?: string; password?: string } = {};
+    const trimmedEmail = email.trim();
+    if (!trimmedEmail) {
+      nextErrors.email = 'Please enter your email address.';
+    } else if (!/^\S+@\S+\.\S+$/.test(trimmedEmail)) {
+      nextErrors.email = 'Please enter a valid email address (e.g. name@example.com).';
+    }
+    if (!password) {
+      nextErrors.password = 'Please enter your password.';
+    }
+    if (Object.keys(nextErrors).length > 0) {
+      setFieldErrors(nextErrors);
+      setError('Please check the highlighted fields and try again.');
       return;
     }
+    setFieldErrors({});
     setLoading(true);
     setError(null);
     try {
-      const user = await login({ email: email.trim(), password });
+      const user = await login({ email: trimmedEmail, password });
       navigate(from || getPortalHomeForRole(user.role), { replace: true });
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Authentication failed.');
+      setError(
+        err instanceof Error
+          ? err.message
+          : 'Unable to sign in. Please verify your email and password and try again.'
+      );
     } finally {
       setLoading(false);
     }
@@ -77,11 +94,15 @@ export function LoginPage() {
                   type="email"
                   autoComplete="email"
                   value={email}
-                  onChange={(e) => setEmail(e.target.value)}
+                  error={fieldErrors.email}
+                  onChange={(e) => {
+                    setEmail(e.target.value);
+                    if (fieldErrors.email) setFieldErrors((prev) => ({ ...prev, email: undefined }));
+                  }}
                   placeholder="name@example.com"
                   required
                 />
-                <Mail className="pointer-events-none absolute right-3 top-9 h-4 w-4 text-slate-400" />
+                <Mail aria-hidden="true" className="pointer-events-none absolute right-3 top-9 h-4 w-4 text-slate-400" />
               </div>
 
               <div className="relative">
@@ -90,11 +111,15 @@ export function LoginPage() {
                   type="password"
                   autoComplete="current-password"
                   value={password}
-                  onChange={(e) => setPassword(e.target.value)}
+                  error={fieldErrors.password}
+                  onChange={(e) => {
+                    setPassword(e.target.value);
+                    if (fieldErrors.password) setFieldErrors((prev) => ({ ...prev, password: undefined }));
+                  }}
                   placeholder="••••••••"
                   required
                 />
-                <Lock className="pointer-events-none absolute right-3 top-9 h-4 w-4 text-slate-400" />
+                <Lock aria-hidden="true" className="pointer-events-none absolute right-3 top-9 h-4 w-4 text-slate-400" />
               </div>
 
               <Button type="submit" variant="primary" className="w-full" isLoading={loading}>

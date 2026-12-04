@@ -59,9 +59,8 @@ export function AdminDashboardPage() {
         </div>
       </div>
 
-      {loading && <LoadingState />}
+      {loading && <LoadingState label="Loading platform analytics..." />}
       {error && <ErrorState message={error} onRetry={() => void load()} />}
-
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {[
           { label: 'Total Users', value: analytics?.total_users ?? '—', icon: Users },
@@ -129,23 +128,29 @@ export function AdminUsersPage() {
         <h1 className="text-2xl font-extrabold text-navy-900">
           User, Doctor &amp; Staff Management
         </h1>
-        <Select value={roleFilter} onChange={(e) => setRoleFilter(e.target.value)}>
-          <option value="all">All Roles</option>
-          <option value="patient">Patients</option>
-          <option value="doctor">Doctors</option>
-          <option value="staff">Hospital Staff</option>
-          <option value="pharmacy">Pharmacy Staff</option>
-          <option value="admin">Admins</option>
-        </Select>
+        <div className="w-full sm:w-52">
+          <Select
+            aria-label="Filter users by role"
+            value={roleFilter}
+            onChange={(e) => setRoleFilter(e.target.value)}
+          >
+            <option value="all">All Roles</option>
+            <option value="patient">Patients</option>
+            <option value="doctor">Doctors</option>
+            <option value="staff">Hospital Staff</option>
+            <option value="pharmacy">Pharmacy Staff</option>
+            <option value="admin">Admins</option>
+          </Select>
+        </div>
       </div>
 
-      {loading && <LoadingState />}
+      {loading && <LoadingState label="Loading user accounts..." />}
       {error && <ErrorState message={error} onRetry={() => void load()} />}
       {!loading && !error && (
         <DataTable
           rowKey={(u) => u.id}
           data={users}
-          emptyMessage="No user accounts returned by backend."
+          emptyMessage="No user accounts found for the selected role."
           columns={[
             { key: 'name', header: 'Name', render: (u) => <strong>{u.full_name}</strong> },
             { key: 'email', header: 'Email', render: (u) => u.email },
@@ -289,13 +294,13 @@ export function AdminFacilitiesPage() {
         </CardContent>
       </Card>
 
-      {loading && <LoadingState />}
+      {loading && <LoadingState label="Loading registered facilities..." />}
       {error && <ErrorState message={error} onRetry={() => void load()} />}
       {!loading && !error && (
         <DataTable
           rowKey={(f) => f.id}
           data={facilities}
-          emptyMessage="No registered facilities loaded."
+          emptyMessage="No registered hospitals or pharmacies yet. Add one above to get started."
           columns={[
             { key: 'name', header: 'Facility', render: (f) => <strong>{f.name}</strong> },
             { key: 'type', header: 'Type', render: (f) => <GenericStatusBadge status={f.type} /> },
@@ -329,13 +334,13 @@ export function AdminFeedbackPage() {
   return (
     <div className="space-y-6">
       <h1 className="text-2xl font-extrabold text-navy-900">Platform Feedback</h1>
-      {loading && <LoadingState />}
+      {loading && <LoadingState label="Loading feedback submissions..." />}
       {error && <ErrorState message={error} />}
       {!loading && !error && (
         <DataTable
           rowKey={(f) => f.id}
           data={feedback}
-          emptyMessage="No feedback submissions."
+          emptyMessage="No feedback submissions have been recorded yet."
           columns={[
             { key: 'role', header: 'Role', render: (f) => f.submitted_by_role },
             { key: 'cat', header: 'Category', render: (f) => f.category },
@@ -369,13 +374,13 @@ export function AdminAuditLogsPage() {
   return (
     <div className="space-y-6">
       <h1 className="text-2xl font-extrabold text-navy-900">Security &amp; Consent Audit Logs</h1>
-      {loading && <LoadingState />}
+      {loading && <LoadingState label="Loading audit logs..." />}
       {error && <ErrorState message={error} />}
       {!loading && !error && (
         <DataTable
           rowKey={(l) => l.id}
           data={logs}
-          emptyMessage="No audit log entries loaded."
+          emptyMessage="No security or consent audit logs recorded yet."
           columns={[
             { key: 'time', header: 'Timestamp', render: (l) => formatDateTime(l.timestamp) },
             { key: 'actor', header: 'Actor', render: (l) => `${l.actor_email} (${l.actor_role})` },

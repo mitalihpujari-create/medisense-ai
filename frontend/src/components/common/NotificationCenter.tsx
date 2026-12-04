@@ -35,9 +35,11 @@ export function NotificationCenter() {
         type="button"
         onClick={() => setOpen((o) => !o)}
         aria-label={`Notifications (${unreadCount} unread)`}
+        aria-expanded={open}
+        aria-haspopup="dialog"
         className="relative flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-white text-navy-800 hover:bg-slate-50"
       >
-        <Bell className="h-4 w-4" />
+        <Bell aria-hidden="true" className="h-4 w-4" />
         {unreadCount > 0 && (
           <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-status-red px-1 text-[10px] font-bold text-white">
             {unreadCount > 9 ? '9+' : unreadCount}
@@ -46,7 +48,11 @@ export function NotificationCenter() {
       </button>
 
       {open && (
-        <div className="absolute right-0 z-40 mt-2 w-80 sm:w-96 rounded-xl border border-slate-200 bg-white shadow-elevated">
+        <div
+          role="dialog"
+          aria-label="Notification Center"
+          className="absolute right-0 z-40 mt-2 w-80 max-w-[calc(100vw-2rem)] sm:w-96 rounded-xl border border-slate-200 bg-white shadow-elevated"
+        >
           <div className="flex items-center justify-between border-b border-slate-100 px-4 py-3">
             <div>
               <h4 className="text-sm font-bold text-navy-900">Notification Center</h4>
@@ -64,7 +70,10 @@ export function NotificationCenter() {
 
           <div className="max-h-80 divide-y divide-slate-100 overflow-y-auto">
             {isLoading && (
-              <p className="p-4 text-center text-xs text-slate-500">Loading notifications...</p>
+              <div role="status" aria-live="polite" className="flex items-center justify-center gap-2 p-4 text-xs text-slate-500">
+                <span aria-hidden="true" className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-teal-600 border-t-transparent" />
+                <span>Loading notifications...</span>
+              </div>
             )}
             {error && (
               <div className="p-4 text-xs text-red-700">
@@ -80,7 +89,7 @@ export function NotificationCenter() {
             )}
             {!isLoading && !error && notifications.length === 0 && (
               <p className="p-6 text-center text-xs text-slate-500">
-                No notifications right now.
+                You&apos;re all caught up — no notifications right now.
               </p>
             )}
             {notifications.map((item) => (
