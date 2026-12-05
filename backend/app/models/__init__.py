@@ -1,13 +1,7 @@
-```python
 """ORM model exports for Alembic metadata discovery."""
 
-from app.models.appointment import (
-    Appointment,
-    ConsultationRecord,
-    DoctorNote,
-    FollowUp,
-    QRReference,
-)
+from app.models.appointment import Appointment, ConsultationRecord, DoctorNote, FollowUp, QRReference
+from app.models.geeni import GeeniChatMessage, GeeniSession
 from app.models.hospital import (
     Department,
     DoctorAvailabilitySlot,
@@ -62,6 +56,8 @@ __all__ = [
     "Enquiry",
     "Feedback",
     "FollowUp",
+    "GeeniChatMessage",
+    "GeeniSession",
     "Hospital",
     "HospitalStaff",
     "MedicalHistory",
@@ -82,4 +78,3 @@ __all__ = [
     "SystemConfig",
     "User",
 ]
-```

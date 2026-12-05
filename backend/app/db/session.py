@@ -1,4 +1,3 @@
-```python
 """Database engine, session factory, and transaction helpers."""
 
 from collections.abc import Generator
@@ -87,4 +86,3 @@ def check_database_connection(db_engine: Engine = engine) -> bool:
     with db_engine.connect() as conn:
         result = conn.execute(text("SELECT 1")).scalar()
         return result == 1
-```

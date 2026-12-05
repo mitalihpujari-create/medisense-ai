@@ -1,4 +1,3 @@
-```python
 """Database configuration, base metadata, and session lifecycle."""
 
 from app.db.base import Base
@@ -18,4 +17,3 @@ __all__ = [
     "get_db",
     "transaction_scope",
 ]
-```

@@ -7,6 +7,7 @@ from app.api.v1.routers import (
     appointments,
     auth,
     doctors,
+    geeni,
     hospital_connect,
     hospitals,
     patients,
@@ -24,3 +25,4 @@ api_router.include_router(payments.router)
 api_router.include_router(pharmacies.router)
 api_router.include_router(hospital_connect.router)
 api_router.include_router(admin.router)
+api_router.include_router(geeni.router)
